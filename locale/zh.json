@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "title": "GitHub",
+    "description": "在对话里完成完整的 GitHub 项目工作：不粘贴 token 就能授权账号、创建与配置仓库、跑通整套 git 操作、把 Issue 做成 PR、等 CI 跑到真实结论、发布带校验哈希的版本，并按计划把项目维护下去。",
+    "detail": "纯 Host 侧插件：不需要前端，也不需要 GitHub CLI。传输层是基于 fetch 的 REST v3 与 GraphQL v4，git 本身通过它自己的 CLI 驱动。token 只存在凭据库里，工具永远不会返回它、不会写进项目文件、不会回显到对话——登录走 device flow，操作者在浏览器里批准，聊天里什么也不贴。\n\n51 个工具按职责分组：账号、仓库、git、Issue、PR、Actions、发布、项目上下文、体检、自主开发、长期维护。整个插件围绕一条行为规则构建：没有观察到的成功一律不报。推送之后会回读远端 ref，构建只有在 workflow run 跑完并给出结论时才算“通过”，测试只有命令真的执行且退出码为 0 才算“通过”。没有测试命令或没有 workflow 的仓库，会被如实报告为“没有验证手段”，绝不会被说成已验证。\n\nAGENTS.md 依据仓库真实内容生成——package.json 里真实存在的脚本、真实的默认分支——所以文档描述的是这里真能跑什么，而不是模板假设什么。交接文档按 local-only 写入并加进 .git/info/exclude，写完还会核对 git 状态，因此私人笔记不可能被误提交进公开仓库。"
+  },
+  "config": {
+    "defaultAccount": "工具没指定账号时使用的 GitHub 账号。留空表示用已存默认账号。",
+    "defaultOrg": "创建仓库没指定组织时使用的组织。留空表示用当前登录账号。",
+    "workRoot": "新仓库克隆到的目录。留空表示用会话工作目录。",
+    "authorName": "提交作者名。留空表示先读 git 配置，再退回 GitHub 账号。",
+    "authorEmail": "提交作者邮箱。留空表示先读 git 配置，再退回账号 noreply 地址。",
+    "commandTimeoutMs": "单条项目命令的超时上限，毫秒。",
+    "ciTimeoutMs": "等待 workflow run 的超时上限，毫秒。",
+    "ciPollMs": "等待 CI 时的轮询间隔。",
+    "outputTailLines": "工具返回的命令输出保留多少行。",
+    "httpTimeoutMs": "GitHub API 请求超时。",
+    "httpRetries": "幂等 GitHub 请求的重试次数。",
+    "maxAssetMb": "本插件允许上传的单个 release 产物上限，MiB。",
+    "marker": "写入生成文档的标记。"
+  },
+  "tools": {
+    "account": "账号",
+    "repo": "仓库",
+    "git": "Git",
+    "issue": "Issue",
+    "pr": "Pull request",
+    "actions": "Actions 与 CI",
+    "release": "发布",
+    "context": "项目上下文",
+    "audit": "体检",
+    "dev": "开发",
+    "tasks": "维护"
+  }
+}

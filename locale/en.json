@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "title": "GitHub",
+    "description": "Full GitHub project work inside a conversation: authorise an account without pasting a token, create and configure repositories, run the complete git surface, take an issue through a pull request, watch CI to a real conclusion, publish a release with verified hashes, and keep projects healthy on a schedule.",
+    "detail": "Host-only: needs no client half and no GitHub CLI. Transport is the REST v3 and GraphQL v4 API over fetch; git itself is driven through its own CLI. A token lives in the credential store and is never returned by a tool, written to a project file, or echoed into a transcript — sign-in uses the device flow, so the operator approves in a browser and nothing is pasted into the conversation.\n\nThe 51 tools are grouped by what they do: account, repository, git, issue, pull request, Actions, release, project context, audit, autonomous development, and long-term maintenance. The behavioural rule the whole plugin is built around is that no success is claimed that was not observed: a push is followed by reading the remote ref, a build is only \"passed\" when a completed workflow run says so, and a test is only \"passed\" when the command ran and exited 0. A repository with no test command or no workflow is reported as having no verification, never as verified.\n\nGeneration of AGENTS.md is based on the repository's real contents — the actual scripts in package.json, the actual default branch — so the document describes what runs here rather than what a template assumes. A handoff document is written as a local-only file and added to .git/info/exclude, with its git status verified afterwards, so a private note can never be committed to a public repository by accident."
+  },
+  "config": {
+    "defaultAccount": "GitHub account used when a tool names none. Empty means the stored default account.",
+    "defaultOrg": "Organization used when a create call names none. Empty means the authenticated account.",
+    "workRoot": "Directory a new repository is cloned into. Empty means the session working directory.",
+    "authorName": "Commit author name. Empty means read it from git, then fall back to the GitHub account.",
+    "authorEmail": "Commit author email. Empty means read it from git, then fall back to the account noreply address.",
+    "commandTimeoutMs": "Upper bound for one project command, in milliseconds.",
+    "ciTimeoutMs": "Upper bound for waiting on a workflow run, in milliseconds.",
+    "ciPollMs": "How often to poll GitHub while waiting on a run.",
+    "outputTailLines": "How many lines of command output a tool returns.",
+    "httpTimeoutMs": "Request timeout for GitHub API calls.",
+    "httpRetries": "Retries for idempotent GitHub API calls.",
+    "maxAssetMb": "Largest release asset this plugin will upload, in MiB.",
+    "marker": "Marker written into generated project documents."
+  },
+  "tools": {
+    "account": "Account",
+    "repo": "Repository",
+    "git": "Git",
+    "issue": "Issue",
+    "pr": "Pull request",
+    "actions": "Actions and CI",
+    "release": "Release",
+    "context": "Project context",
+    "audit": "Audit",
+    "dev": "Development",
+    "tasks": "Maintenance"
+  }
+}

@@ -1,0 +1,12 @@
+AGENTS.md
+PROGRESS.md
+.env*
+.credentials*
+*.pem
+*.key
+*.log
+*.zip
+*.tgz
+node_modules/
+.dsh/
+.e2e/

@@ -1,0 +1,61 @@
+{
+  "name": "dsh-github",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub project development, release and maintenance for DeepSeek Harness: account, repositories, the full git surface, issues, pull requests, Actions, releases, project context, audits and long-term maintenance, all reachable by natural language.",
+  "icon": "icon.svg",
+  "main": "index.js",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "wanyin6",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "github",
+    "git",
+    "release",
+    "cicd"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "scripts"
+  ],
+  "scripts": {
+    "test": "node scripts/test-all.mjs",
+    "test:plugin": "node scripts/test-plugin.mjs",
+    "test:auth": "node scripts/test-auth.mjs",
+    "test:deviceflow": "node scripts/test-deviceflow.mjs",
+    "test:secrets": "node scripts/test-secrets.mjs",
+    "test:git": "node scripts/test-git.mjs",
+    "test:scan": "node scripts/test-scan.mjs",
+    "test:dev": "node scripts/test-dev.mjs",
+    "test:extra": "node scripts/test-extra.mjs",
+    "test:tasks": "node scripts/test-tasks.mjs",
+    "test:e2e": "node scripts/test-e2e.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wanyin6/dsh-github.git"
+  }
+}
